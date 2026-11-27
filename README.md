@@ -71,7 +71,7 @@ ollama pull qwen2.5:7b
 2. Get the code and install the packages:
 
 ```bash
-git clone https://github.com/<your-username>/agentic-rag-studio.git
+git clone https://github.com/Faiz-Hussain650/agentic-rag-studio.git
 cd agentic-rag-studio
 python3 -m venv .venv
 source .venv/bin/activate        # on Windows: .venv\Scripts\activate
