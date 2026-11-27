@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "nimbus-local-data": {
+      "command": "/ABSOLUTE/PATH/TO/agentic-rag-studio/.venv/bin/python",
+      "args": ["-m", "app.mcp_servers.local_data_server"],
+      "cwd": "/ABSOLUTE/PATH/TO/agentic-rag-studio"
+    },
+    "nimbus-cloud-engine": {
+      "command": "/ABSOLUTE/PATH/TO/agentic-rag-studio/.venv/bin/python",
+      "args": ["-m", "app.mcp_servers.cloud_server"],
+      "cwd": "/ABSOLUTE/PATH/TO/agentic-rag-studio"
+    }
+  }
+}

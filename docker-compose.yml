@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      # Reach the Ollama container when it's running (docker compose --profile local up)
+      OLLAMA_API_BASE: ${OLLAMA_API_BASE:-http://ollama:11434}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  # Optional: free local models. Start with `docker compose --profile local up`,
+  # then `docker compose exec ollama ollama pull qwen2.5:7b`.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:

@@ -1,0 +1,23 @@
+Nimbus Robotics - Frequently Asked Questions
+
+Q: Where are the offices?
+A: Headquarters in Austin, Texas. Engineering hubs in Rotterdam (Netherlands) and Pune (India).
+
+Q: Who are our main customer industries?
+A: Logistics and 3PL, automotive, food and beverage, pharma, retail distribution and electronics.
+
+Q: What is the firmware release process?
+A: Firmware is built by Fleet Software and shipped by Release Engineering. Since INC-2026-031,
+releases go to 5% of fleets for 72 hours (a staged rollout) before reaching all customers.
+
+Q: Which firmware lines exist?
+A: Atlas robots (Atlas-R1 and Atlas-R2) run firmware 4.x. Hermes-C1 runs 2.x. Iris-V runs 1.x.
+The Dock Station runs 0.9.x.
+
+Q: How do I get access to the analytics warehouse?
+A: Request the "analytics-reader" role in the access portal. The warehouse contains orders,
+products, customers and support tickets and is read-only for most roles.
+
+Q: What is the fiscal year?
+A: The fiscal year matches the calendar year. Q1 is January-March, Q2 is April-June, Q3 is
+July-September and Q4 is October-December.

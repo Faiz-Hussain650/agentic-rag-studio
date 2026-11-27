@@ -1,0 +1,40 @@
+[
+  {
+    "id": "pto",
+    "question": "How many PTO days does a new employee get in their first year, and can unused days roll over?",
+    "needs": ["docs"],
+    "reference": "15 PTO days in the first year (1.25 days per month). Up to 5 unused days roll over into the next year and must be used by March 31."
+  },
+  {
+    "id": "top_product_battery",
+    "question": "Which product generated the most revenue in Q2 2026, and what is its rated battery life?",
+    "needs": ["sql", "docs"],
+    "reference": "The top product is named in the SQL ground truth. If it is the Atlas-R2, its rated battery life is 10 hours per charge.",
+    "reference_sql": "SELECT p.name, ROUND(SUM(o.quantity * o.unit_price), 2) AS revenue FROM orders o JOIN products p USING (sku) WHERE o.order_date BETWEEN '2026-04-01' AND '2026-06-30' GROUP BY p.name ORDER BY revenue DESC LIMIT 1"
+  },
+  {
+    "id": "incident_tickets",
+    "question": "How many battery-related support tickets were filed for the firmware version blamed in the March 2026 postmortem?",
+    "needs": ["docs", "sql"],
+    "reference": "The postmortem blames firmware 4.2.1. The ticket count is the SQL ground truth.",
+    "reference_sql": "SELECT COUNT(*) AS battery_tickets FROM support_tickets WHERE firmware_version = '4.2.1' AND category = 'battery'"
+  },
+  {
+    "id": "threshold_mismatch",
+    "question": "What low-battery threshold does the fleet scheduler code use, and does it match what the battery-drain postmortem recommended?",
+    "needs": ["code", "docs"],
+    "reference": "The scheduler uses LOW_BATTERY_THRESHOLD = 0.20 (20%), raised from 0.15. The postmortem recommended 25%, so it does not match."
+  },
+  {
+    "id": "cobot_vs_ur10e",
+    "question": "How does the Hermes-C1's payload compare with the Universal Robots UR10e?",
+    "needs": ["docs", "web"],
+    "reference": "Hermes-C1 has an 8 kg rated payload. The UR10e is rated for about 12.5 kg, so the UR10e carries roughly 4.5 kg more."
+  },
+  {
+    "id": "security_ai",
+    "question": "Can I paste fleet telemetry into an AI assistant according to our security policy?",
+    "needs": ["pdf"],
+    "reference": "Fleet telemetry is Confidential. Confidential data may only be used with AI tools that have a signed data processing agreement and zero data retention."
+  }
+]

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agentic RAG Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <h1>Agentic RAG Studio</h1>
+        <p class="tagline">Classic RAG vs. multi-agent RAG over MCP</p>
+      </div>
+    </div>
+
+    <div class="segmented" id="mode-switch" role="tablist">
+      <button data-mode="rag">Classic RAG</button>
+      <button data-mode="agentic" class="active">Agentic RAG</button>
+      <button data-mode="compare">Compare</button>
+    </div>
+
+    <div class="controls">
+      <div class="servers" id="servers" title="MCP servers"></div>
+      <select id="model-select" title="Generative model"></select>
+      <button class="ghost" id="memory-btn" title="Long-term memory">Memory</button>
+      <button class="ghost" id="new-chat-btn" title="Start a new session">New chat</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat">
+      <div class="messages" id="messages">
+        <div class="empty" id="empty-state">
+          <h2>Ask your knowledge base anything</h2>
+          <p>Try a question that needs several sources, then switch to <b>Compare</b> to see where classic RAG falls short.</p>
+          <div class="examples" id="examples"></div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea id="query" rows="1" placeholder="Ask a question…  (Enter to send, Shift+Enter for a new line)"></textarea>
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+    </section>
+
+    <aside class="trace">
+      <div class="trace-header">
+        <h3>Agent trace</h3>
+        <button class="ghost small" id="clear-trace">Clear</button>
+      </div>
+      <div class="trace-body" id="trace"></div>
+    </aside>
+  </main>
+
+  <dialog id="memory-dialog">
+    <h3>Long-term memory</h3>
+    <p class="muted">Durable facts the agent has learned about <code id="memory-user"></code>.</p>
+    <ul id="memory-list"></ul>
+    <div class="dialog-actions">
+      <button class="ghost" id="forget-btn">Forget everything</button>
+      <button id="close-memory">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>

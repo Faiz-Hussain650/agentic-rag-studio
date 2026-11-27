@@ -1,0 +1,13 @@
+[project]
+name = "agentic-rag-studio"
+version = "1.0.0"
+description = "Classic RAG vs multi-agent RAG over MCP servers, with planning, memory and evals."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

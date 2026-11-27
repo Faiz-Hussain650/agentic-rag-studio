@@ -1,0 +1,30 @@
+# Web server
+fastapi>=0.115
+uvicorn[standard]>=0.30
+
+# LLM gateway (OpenAI, Anthropic, Gemini, Ollama, Groq... behind one API)
+litellm>=1.60
+
+# Model Context Protocol (servers + client). The code also runs on mcp 1.x.
+mcp>=2.3,<3
+
+# Vector store with a built-in local embedding model
+chromadb>=0.6
+
+# Loaders and tools
+pypdf>=4.0
+python-docx>=1.1
+httpx>=0.27
+beautifulsoup4>=4.12
+ddgs>=9.0
+tavily-python>=0.5
+
+# Config
+python-dotenv>=1.0
+pydantic>=2.7
+
+# Optional: S3 documents for the cloud agent
+# boto3>=1.34
+
+# Dev
+pytest>=8.0
